@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #05051c, #071b70, #064cff);
+    color: white;
+    overflow-x: hidden;
+}
+
+.contenedor-principal {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.etiqueta {
+    color: #ff70c8;
+    background: rgba(255, 80, 190, 0.12);
+    border: 1px solid #ff70c8;
+    border-radius: 30px;
+    padding: 10px 22px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+h1 {
+    font-family: cursive;
+    font-size: 45px;
+    color: #ff80d5;
+    text-shadow: 0 0 15px #ff39b8;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    color: #d9d9ff;
+    font-size: 15px;
+    margin-bottom: 45px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    width: 100%;
+}
+
+.tarjeta {
+    background: rgba(20, 60, 180, 0.55);
+    border: 1px solid #5b91ff;
+    border-radius: 18px;
+    padding: 30px 15px;
+    min-height: 190px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(50, 100, 255, 0.3);
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #ff54c8;
+    border-color: #ff70c8;
+}
+
+.icono {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.tarjeta h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    font-size: 12px;
+    color: #d8d8ff;
+}
+
+.boton-musica {
+    margin-top: 40px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff45b8, #8b5cff);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff45b8;
+}
+
+.despedida {
+    margin-top: 30px;
+    color: #ff9cde;
+    font-family: cursive;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 700px) {
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+.ventana-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 20, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.contenido-modal {
+    background: linear-gradient(135deg, #101b65, #792b91);
+    border: 2px solid #ff70c8;
+    border-radius: 20px;
+    padding: 35px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 25px #ff45b8;
+}
+
+.contenido-modal h2 {
+    color: #ff9cde;
+    margin-bottom: 20px;
+}
+
+.contenido-modal p {
+    line-height: 1.7;
+}
+
+.cerrar-modal {
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff45b8;
+    color: white;
+    cursor: pointer;
+}
+.contenido-modal {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.contenido-modal ol {
+    text-align: left;
+    padding-left: 25px;
+    line-height: 2;
+    color: white;
+}
+
+.contenido-modal li {
+    padding: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.contenido-modal li::marker {
+    color: #ff80d5;
+}
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #ff70c8;
+    transition: 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff45b8;
+}
+.visor-imagen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.visor-imagen img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ff70c8;
+}
+
+.cerrar-visor {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+/* Animación al abrir la ventana */
+.ventana-modal {
+    animation: aparecer 0.4s ease;
+}
+
+.contenido-modal {
+    animation: ampliar 0.4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ampliar {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.corazon-flotante {
+    position: fixed;
+    bottom: -30px;
+    color: #ff70c8;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 1;
+    animation: flotar-corazon 6s linear forwards;
+}
+
+@keyframes flotar-corazon {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border: 1px solid #ff70c8;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #ff70c8;
+    color: white;
+    box-shadow: 0 0 15px #ff70c8;
+}
+.nosotros {
+    text-align: center;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(0, 100, 255, 0.2);
+    border: 2px solid #ff70c8;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 112, 200, 0.4);
+}
+
+.nosotros h2 {
+    color: #ff9cda;
+    margin-bottom: 20px;
+}
+
+.nosotros p {
+    color: white;
+    line-height: 1.8;
+}
+/* Modo claro: colores del Proyecto 1 */
+body.modo-claro {
+    background: linear-gradient(135deg, #dceeff, #b8d9ff, #f8d5ed);
+    color: #173b70;
+}
+
+body.modo-claro h1,
+body.modo-claro h2,
+body.modo-claro p {
+    color: #173b70;
+}
+
+body.modo-claro .tarjeta {
+    background: linear-gradient(135deg, #7fc8ff, #d5a8f5);
+    color: white;
+    border: 2px solid #ff70c8;
+    box-shadow: 0 0 15px rgba(255, 112, 200, 0.4);
+}
+
+body.modo-claro .nosotros {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: #ff70c8;
+}
+
+body.modo-claro nav a {
+    color: #173b70;
+    border-color: #ff70c8;
+}
